@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOPTIMUS — Dustbin for your Doubts</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;800&family=Space+Mono&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="grain-overlay"></div>
+  <div class="custom-cursor" id="cursor"></div>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <div class="nav__logo text-white">ZOPTIMUS</div>
+    <div class="nav__links">
+      <a href="#hero" class="nav__link">01. Origin</a>
+      <a href="#problem" class="nav__link">02. Burden</a>
+      <a href="#concept" class="nav__link">03. Purge</a>
+      <a href="#cta" class="nav__cta">Acquire</a>
+    </div>
+  </nav>
+
+  <!-- ── Atmosphere ── -->
+  <div class="fixed-bg">
+    <div class="aurora" style="background: var(--accent); top:-10%; left:-10%;"></div>
+    <div class="aurora" style="background: var(--pink); bottom:-10%; right:-10%; opacity:0.05;"></div>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <img src="ChatGPT Image Feb 22, 2026, 11_57_42 PM.svg" class="bg-blueprint" style="top:10%; right:-10%; width:50%;"
+      alt="">
+    <div class="container" style="text-align:center;">
+      <div class="hero__label reveal-hidden">Emotional Incinerator v1.02</div>
+      <h1 class="hero__title reveal-hidden">Dustbin for<br><span>your Doubts</span></h1>
+      <p class="hero__sub reveal-hidden" style="margin: 0 auto;">Speak the chaos. Throw the anxiety. <span>Clear your
+          mind like you clear your space.</span></p>
+
+      <!-- ── Doubts Dustbin Animation ── -->
+      <div class="doubts-scene reveal-hidden" id="doubts-scene">
+        <div class="doubts-field" id="doubts-field"></div>
+        <div class="dustbin-wrap" id="dustbin-wrap">
+          <!-- Blue dustbin SVG (person throwing trash icon style) -->
+          <svg class="dustbin-svg" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body of dustbin -->
+            <polygon points="20,50 100,50 90,130 30,130" fill="none" stroke="#4eeaff" stroke-width="3.5"
+              stroke-linejoin="round" opacity="0.85" />
+            <!-- Lid of dustbin -->
+            <rect x="12" y="42" width="96" height="12" rx="4" fill="none" stroke="#4eeaff" stroke-width="3.5"
+              opacity="0.85" />
+            <!-- Handle on lid -->
+            <rect x="45" y="32" width="30" height="12" rx="6" fill="none" stroke="#4eeaff" stroke-width="3"
+              opacity="0.7" />
+            <!-- Lines inside -->
+            <line x1="45" y1="60" x2="40" y2="120" stroke="#4eeaff" stroke-width="2" opacity="0.3" />
+            <line x1="60" y1="60" x2="60" y2="122" stroke="#4eeaff" stroke-width="2" opacity="0.3" />
+            <line x1="75" y1="60" x2="80" y2="120" stroke="#4eeaff" stroke-width="2" opacity="0.3" />
+            <!-- Glow filter def -->
+            <defs>
+              <filter id="bin-glow">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+          </svg>
+          <div class="bin-glow-ring" id="bin-glow-ring"></div>
+          <div class="bin-label">INCINERATOR</div>
+        </div>
+      </div>
+
+      <div class="face-container reveal-hidden jitter">
+        <svg id="hero-face" viewBox="0 0 400 400">
+          <g id="hero-eyes"></g>
+          <g id="hero-mouth"></g>
+          <g id="hero-zs"></g>
+        </svg>
+        <div id="sketch-label" class="face-label">Calibrating Essence...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Problem ── -->
+  <section id="problem">
+    <img src="ChatGPT Image Feb 22, 2026, 11_56_33 PM.svg" class="bg-blueprint" style="left:-10%; top:20%; width:50%;"
+      alt="">
+    <div class="container">
+      <div class="grid grid--2col">
+        <div class="problem__content">
+          <span class="badge reveal-hidden">Psychic Overload</span>
+          <h2 class="title-lg reveal-hidden">Your mind is<br><span
+              style="color:var(--gray-dim); font-style:italic;">cluttered.</span></h2>
+          <p class="text-p reveal-hidden" style="margin-top:40px;">
+            Anxiety isn't just a feeling; it's emotional debris.
+            The modern world forces you to store it, compressing it into a dense mass
+            you carry everywhere.
+          </p>
+          <div class="problem__stats reveal-hidden" style="display:flex; gap:30px; margin-top:60px;">
+            <div class="glass" style="flex:1;">
+              <div style="font-family:var(--font-mono); color:var(--pink); font-size:10px; margin-bottom:10px;">Build-up
+              </div>
+              <div style="font-size:32px; font-weight:700;">14.2kg</div>
+            </div>
+            <div class="glass" style="flex:1;">
+              <div style="font-family:var(--font-mono); color:var(--accent); font-size:10px; margin-bottom:10px;">Status
+              </div>
+              <div style="font-size:32px; font-weight:700;">READY</div>
+            </div>
+          </div>
+        </div>
+        <div class="problem__visual reveal-hidden">
+          <div class="glass"
+            style="aspect-ratio:1; padding:60px; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 100 100"
+              style="width:100%; stroke:var(--pink); fill:none; stroke-width:0.3; opacity:0.3;">
+              <path d="M10,50 C10,10 90,10 90,50 S10,90 10,50" />
+              <circle cx="50" cy="50" r="30" opacity="0.2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Concept ── -->
+  <section id="concept" style="background: rgba(0,0,0,0.4);">
+    <img src="ChatGPT Image Feb 22, 2026, 11_56_30 PM.svg" class="bg-blueprint"
+      style="inset:0; width:100%; height:100%; object-fit:cover;" alt="">
+    <div class="container" style="text-align:center;">
+      <h2 class="title-lg reveal-hidden" style="font-style:italic;">Throw anxiety like trash.</h2>
+      <p class="text-p reveal-hidden" style="max-width:800px; margin: 40px auto 0;">
+        ZOPTIMUS is not a robot. It's an <span style="color:var(--accent);">emotional resonance engine</span>.
+        A physical anchor that waits for your heaviest thoughts and absorbs them.
+      </p>
+      <div class="feature-grid">
+        <div class="glass feature-card reveal-hidden"><i>⊙</i>
+          <h3>Tactile Bond</h3>
+        </div>
+        <div class="glass feature-card reveal-hidden"><i>∿</i>
+          <h3>Vocal Purity</h3>
+        </div>
+        <div class="glass feature-card reveal-hidden"><i>☾</i>
+          <h3>Hibernate</h3>
+        </div>
+        <div class="glass feature-card reveal-hidden"><i>▣</i>
+          <h3>E-Ink Face</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Expressions Evolution ── -->
+  <div class="sticky-wrapper" id="expressions">
+    <div class="sticky-content">
+      <img src="ChatGPT Image Feb 22, 2026, 11_56_27 PM.svg" class="bg-blueprint"
+        style="left:-15%; bottom:-5%; width:50%;" alt="">
+
+      <div class="sticky-visual">
+        <div class="jitter" style="width:500px; height:500px; position:relative;">
+          <svg id="sticky-face" viewBox="0 0 400 400" style="width:100%; height:100%;">
+            <g id="sticky-eyes"></g>
+            <g id="sticky-mouth"></g>
+            <g id="sticky-zs"></g>
+          </svg>
+          <div id="sticky-label" class="face-label" style="color:var(--accent); font-weight:700;">Observing</div>
+        </div>
+      </div>
+
+      <div class="sticky-info">
+        <div style="height:100vh;"></div> <!-- Trigger offset -->
+        <div class="expr-card" data-state="listening">
+          <div class="label">State 02</div>
+          <h3>Listening</h3>
+          <p>ZOPTIMUS widens its intake to catalog the nuances of your vocal debris. Atmospheric absorption enabled.</p>
+        </div>
+        <div class="expr-card" data-state="speaking">
+          <div class="label" style="color:var(--pink);">State 03</div>
+          <h3>Resonance</h3>
+          <p>Feedback loops designed to neutralize anxiety waves through harmonic vibration.</p>
+        </div>
+        <div class="expr-card" data-state="happy">
+          <div class="label" style="color:#fff;">State 04</div>
+          <h3>Zenith</h3>
+          <p>The "trash" has been incinerated into pure light. Collection achieved.</p>
+        </div>
+        <div class="expr-card" data-state="sleeping">
+          <div class="label" style="color:var(--gray-dim);">State 05</div>
+          <h3>Null</h3>
+          <p>The collector rests. Your space is clear. Your mind is void.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <section class="cta" id="cta">
+    <img src="ChatGPT Image Feb 22, 2026, 11_56_12 PM.svg" class="bg-blueprint" style="right:0; bottom:-10%; width:40%;"
+      alt="">
+    <div class="container">
+      <h2 class="cta__title reveal-hidden">Forge a bond.</h2>
+      <p style="font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.3em; color:var(--text-muted);"
+        class="reveal-hidden">Batch 01 — Q3 2026</p>
+      <form class="cta__form reveal-hidden">
+        <input type="email" placeholder="blueprint@system.access" class="cta__input">
+        <button class="cta__btn">Initiate Sequence</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer
+    style="padding:100px 40px; border-top:1px solid rgba(255,255,255,0.05); font-family:var(--font-mono); font-size:10px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; text-transform:uppercase; letter-spacing:0.4em;">
+    <div>&copy; 2026 ZOPTIMUS LABS</div>
+    <div style="display:flex; gap:40px;">
+      <a href="#" class="nav__link">Manifesto</a>
+      <a href="#" class="nav__link">Security</a>
+      <a href="#" class="nav__link">Node-C</a>
+    </div>
+    <div style="font-style:italic;">A Mental Dustbin Project</div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ── Doubts Dustbin System ──
+    (function () {
+      const DOUBTS = [
+        'Anxiety', 'What if…', 'Failure', 'Regret', 'Worry',
+        'Overthinking', 'Fear', 'Stress', 'Confusion', 'Doubt',
+        'Guilt', 'Chaos', 'Uncertainty', 'Panic', 'Dread'
+      ];
+      const field = document.getElementById('doubts-field');
+      const binWrap = document.getElementById('dustbin-wrap');
+      const glowRing = document.getElementById('bin-glow-ring');
+      let activeDoubts = [];
+      let spawnInterval;
+
+      function getBinCenter() {
+        const rect = binWrap.getBoundingClientRect();
+        const fieldRect = field.getBoundingClientRect();
+        return {
+          x: rect.left + rect.width / 2 - fieldRect.left,
+          y: rect.top + rect.height * 0.4 - fieldRect.top
+        };
+      }
+
+      function spawnDoubt() {
+        if (activeDoubts.length >= 7) return;
+        const text = DOUBTS[Math.floor(Math.random() * DOUBTS.length)];
+        const el = document.createElement('div');
+        el.className = 'doubt-word';
+        el.textContent = text;
+
+        // Random position across top of field
+        const fieldRect = field.getBoundingClientRect();
+        const startX = 40 + Math.random() * (fieldRect.width - 160);
+        const startY = 10 + Math.random() * 80;
+        const startScale = 0.9 + Math.random() * 0.4;
+
+        el.style.left = startX + 'px';
+        el.style.top = startY + 'px';
+        el.style.transform = `scale(${startScale})`;
+        el.style.opacity = '0';
+        field.appendChild(el);
+        activeDoubts.push(el);
+
+        // Fade in
+        gsap.to(el, { opacity: 0.75 + Math.random() * 0.25, duration: 0.8, ease: 'power2.out' });
+
+        // Gradually shrink & drift toward bin
+        const shrinkDuration = 4 + Math.random() * 3;
+        const bin = getBinCenter();
+
+        gsap.to(el, {
+          duration: shrinkDuration,
+          scale: startScale * 0.55,
+          ease: 'power1.inOut',
+          onComplete: () => fallIntoBin(el)
+        });
+
+        // Slight float wobble
+        gsap.to(el, {
+          y: '+=18',
+          duration: 1.5 + Math.random(),
+          yoyo: true,
+          repeat: -1,
+          ease: 'sine.inOut'
+        });
+      }
+
+      function fallIntoBin(el) {
+        const bin = getBinCenter();
+        const rect = el.getBoundingClientRect();
+        const fieldRect = field.getBoundingClientRect();
+        const curX = rect.left + rect.width / 2 - fieldRect.left;
+        const curY = rect.top + rect.height / 2 - fieldRect.top;
+
+        gsap.killTweensOf(el);
+        el.style.position = 'absolute';
+        el.style.left = curX + 'px';
+        el.style.top = curY + 'px';
+        el.style.transform = 'translate(-50%, -50%) scale(0.4)';
+
+        gsap.to(el, {
+          left: bin.x,
+          top: bin.y,
+          scale: 0.05,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.in',
+          onComplete: () => {
+            el.remove();
+            activeDoubts = activeDoubts.filter(d => d !== el);
+            // Flash the bin
+            gsap.fromTo(glowRing,
+              { opacity: 0.9, scale: 1.1 },
+              { opacity: 0, scale: 1.6, duration: 0.6, ease: 'power2.out' }
+            );
+            gsap.fromTo(binWrap,
+              { filter: 'drop-shadow(0 0 20px #4eeaff)' },
+              { filter: 'drop-shadow(0 0 0px #4eeaff)', duration: 0.7, ease: 'power2.out' }
+            );
+          }
+        });
+      }
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          spawnDoubt();
+          spawnInterval = setInterval(spawnDoubt, 1800);
+        }, 1200);
+      });
+    })();
+
+    // ── Cursor ──
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', (e) => {
+      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+    });
+
+    // ── Path Data ──
+    const PATHS = {
+      NEUTRAL: {
+        eyes: [
+          { d: "M 130 140 C 130 130, 150 130, 150 140 C 150 150, 130 150, 130 140" },
+          { d: "M 250 140 C 250 130, 270 130, 270 140 C 270 150, 250 150, 250 140" }
+        ],
+        mouth: "M 150 250 C 150 270, 250 270, 250 250 C 250 260, 150 260, 150 250"
+      },
+      LISTENING: {
+        eyes: [
+          { d: "M 115 140 C 115 115, 175 115, 175 140 C 175 165, 115 165, 115 140" },
+          { d: "M 225 140 C 225 115, 285 115, 285 140 C 285 165, 225 165, 225 140" }
+        ],
+        mouth: "M 180 250 C 180 250, 220 250, 220 250 C 220 250, 180 250, 180 250"
+      },
+      SPEAKING: [
+        "M 170 250 C 170 220, 230 220, 230 250 C 230 280, 170 280, 170 250", // Tall O
+        "M 150 250 C 150 240, 250 240, 250 250 C 250 260, 150 260, 150 250", // Wide O
+        "M 190 250 C 190 240, 210 240, 210 250 C 210 265, 190 265, 190 250", // Small O
+        "M 160 250 C 160 255, 240 255, 240 250 C 240 245, 160 245, 160 250"  // Low Flat
+      ],
+      HAPPY: {
+        eyes: [
+          "M 110 160 C 110 160, 145 110, 180 160",
+          "M 220 160 C 220 160, 255 110, 290 160"
+        ],
+        mouth: "M 130 230 C 130 230, 200 340, 270 230 C 270 230, 200 230, 130 230"
+      },
+      SLEEPING: {
+        eyes: [
+          "M 130 145 Q 150 170 170 145",
+          "M 230 145 Q 250 170 270 145"
+        ],
+        mouth: "M 190 260 C 190 250, 210 250, 210 260 C 210 270, 190 270, 190 260"
+      }
+    };
+
+    // ── Sketcher Engine ──
+    class Sketcher {
+      constructor(svgId) {
+        this.svg = document.getElementById(svgId);
+        this.eyesGroup = this.svg.querySelector('g[id$="eyes"]');
+        this.mouthGroup = this.svg.querySelector('g[id$="mouth"]');
+        this.zsGroup = this.svg.querySelector('g[id$="zs"]');
+        this.currentState = '';
+        this.speakingTl = null;
+      }
+
+      async drawPath(group, d, opts = {}) {
+        const { delay = 0, duration = 1.4, color = '#4eeaff' } = opts;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.classList.add('sketch-path');
+        if (color !== '#4eeaff') path.style.stroke = color;
+        group.appendChild(path);
+        const len = path.getTotalLength();
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        return gsap.to(path, { strokeDashoffset: 0, duration: duration * (0.9 + Math.random() * 0.2), delay, ease: "expo.out" });
+      }
+
+      async setState(state) {
+        if (this.currentState === state) return;
+        this.currentState = state;
+        if (this.speakingTl) this.speakingTl.kill();
+        const existing = [...this.eyesGroup.children, ...this.mouthGroup.children, ...this.zsGroup.children];
+        if (existing.length) {
+          gsap.to(existing, { strokeDashoffset: (i, el) => el.getTotalLength(), opacity: 0, duration: 0.4, stagger: 0.02, ease: "power2.in" });
+          await gsap.delayedCall(0.3, () => { });
+        }
+        this.eyesGroup.innerHTML = ''; this.mouthGroup.innerHTML = ''; this.zsGroup.innerHTML = '';
+
+        if (state === 'neutral') {
+          PATHS.NEUTRAL.eyes.forEach((e, i) => this.drawPath(this.eyesGroup, e.d, { delay: i * 0.2 }));
+          this.drawPath(this.mouthGroup, PATHS.NEUTRAL.mouth, { delay: 0.5 });
+        } else if (state === 'listening') {
+          PATHS.LISTENING.eyes.forEach((e, i) => this.drawPath(this.eyesGroup, e.d, { delay: i * 0.2, duration: 1.8 }));
+          this.drawPath(this.mouthGroup, PATHS.LISTENING.mouth, { delay: 0.7 });
+        } else if (state === 'speaking') {
+          PATHS.NEUTRAL.eyes.forEach((e, i) => this.drawPath(this.eyesGroup, e.d, { delay: i * 0.1, color: '#ff7eb3' }));
+          this.drawPath(this.mouthGroup, PATHS.SPEAKING[0], { delay: 0.4, color: '#ff7eb3' }).then(() => this.startSpeakingLoop());
+        } else if (state === 'happy') {
+          PATHS.HAPPY.eyes.forEach((e, i) => this.drawPath(this.eyesGroup, e, { delay: i * 0.2, color: '#fff' }));
+          this.drawPath(this.mouthGroup, PATHS.HAPPY.mouth, { delay: 0.8, color: '#fff' });
+        } else if (state === 'sleeping') {
+          PATHS.SLEEPING.eyes.forEach((e, i) => this.drawPath(this.eyesGroup, e, { delay: i * 0.2, color: '#475569' }));
+          this.drawPath(this.mouthGroup, PATHS.SLEEPING.mouth, { delay: 0.6, color: '#475569' });
+          this.drawZs();
+        }
+      }
+
+      startSpeakingLoop() {
+        const mouth = this.mouthGroup.querySelector('path'); if (!mouth) return;
+
+        const talk = () => {
+          if (this.currentState !== 'speaking') return;
+          const frameIndex = Math.floor(Math.random() * PATHS.SPEAKING.length);
+          gsap.to(mouth, {
+            attr: { d: PATHS.SPEAKING[frameIndex] },
+            duration: 0.12 + Math.random() * 0.18,
+            ease: "power1.inOut",
+            onComplete: talk
+          });
+        };
+        talk();
+      }
+
+      drawZs() {
+        const coords = [{ x: 280, y: 120 }, { x: 310, y: 90 }, { x: 340, y: 60 }];
+        coords.forEach((c, i) => {
+          const z = `M ${c.x} ${c.y} H ${c.x + 20} L ${c.x} ${c.y + 20} H ${c.x + 20}`;
+          this.drawPath(this.zsGroup, z, { delay: 1 + i * 0.4, duration: 1.2, color: '#475569' });
+        });
+      }
+    }
+
+    const heroSketcher = new Sketcher('hero-face');
+    const stickySketcher = new Sketcher('sticky-face');
+
+    window.addEventListener('load', () => {
+      gsap.to('.reveal-hidden', { opacity: 1, y: 0, duration: 1.5, stagger: 0.1, ease: "power3.out", onComplete: () => heroSketcher.setState('neutral') });
+
+      ScrollTrigger.create({ trigger: "#hero", start: "top top", end: "bottom center", onLeave: () => heroSketcher.setState('listening'), onEnterBack: () => heroSketcher.setState('neutral') });
+
+      document.querySelectorAll('.expr-card').forEach(card => {
+        ScrollTrigger.create({
+          trigger: card, start: "top 60%", end: "bottom 40%",
+          onToggle: (self) => {
+            if (self.isActive) {
+              stickySketcher.setState(card.dataset.state);
+              document.getElementById('sticky-label').textContent = card.dataset.state.toUpperCase();
+              gsap.to(card, { opacity: 1, x: 0, duration: 1, ease: "power2.out" });
+            } else {
+              gsap.to(card, { opacity: 0, x: 40, duration: 0.5 });
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('.reveal-hidden').forEach(el => {
+        gsap.to(el, { scrollTrigger: { trigger: el, start: "top 90%" }, opacity: 1, y: 0, duration: 1 });
+      });
+    });
+  </script>
+</body>
+
+</html>
